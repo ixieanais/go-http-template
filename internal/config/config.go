@@ -11,9 +11,9 @@ type Config struct {
 	DSN string
 }
 
-func LoadConfig() error {
+func MustLoad() error {
 	if err := godotenv.Load(".env"); err != nil {
-		return errors.New(".env file not found, using unvironment variables")
+		return errors.New(".env file not found")
 	}
 
 	return nil
